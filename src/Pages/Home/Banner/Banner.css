@@ -1,0 +1,22 @@
+/* Override the carousel's default styling for thumbnails */
+.carousel .thumbs-wrapper {
+  margin-top: 20px; /* Adjust as needed for spacing */
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width:767px){
+    .carousel .thumbs-wrapper{
+        margin-top: 10px;
+    }
+    .carousel .thumb {
+        /* This rule controls the gap between images */
+        margin: 0 2px !important;
+        width: 40px !important;
+        border: 0px;
+        
+    }
+    .carousel .thumb img{
+        width: 120px;
+    }
+}

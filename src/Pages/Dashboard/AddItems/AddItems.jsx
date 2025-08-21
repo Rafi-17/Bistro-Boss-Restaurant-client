@@ -1,0 +1,96 @@
+import React from 'react';
+import { useForm } from 'react-hook-form';
+import { FaUtensils, FaUtensilSpoon } from 'react-icons/fa';
+import axios from 'axios';
+import useAxiosSecure from '../../../hooks/useAxiosSecure';
+import Swal from 'sweetalert2';
+
+const image_hosting_key = import.meta.env.VITE_IMAGE_HOSTING_KEY;
+// console.log(image_hosting_key);
+const image_hosting_api = `https://api.imgbb.com/1/upload?key=${image_hosting_key}` 
+const AddItems = () => {
+    const axiosSecure= useAxiosSecure();
+    const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm()
+
+  const onSubmit = async(data) => {
+    //upload image to imgbb and get url
+    const imageFile={image:data.image[0]}
+    const res = await axios.post(image_hosting_api, imageFile,{
+        headers:{
+            'content-type' : 'multipart/form-data'
+        } 
+    })
+    if(res.data.success){
+        const menuItem ={
+            name: data.name,
+            category: data.category,
+            price: parseFloat(data.price),
+            recipe: data.recipe,
+            image: res.data.data.display_url
+        }
+        axiosSecure.post('/menu',menuItem)
+        .then(res=>{
+            if(res.data.insertedId){
+                reset();
+                Swal.fire({
+                    position:"top-end",
+                    text: `${data.name} added to your menu`,
+                    icon: "success",
+                    showConfirmButton:false,
+                    timer: 1500
+                });
+            }
+        })
+    }
+    // console.log(res.data);
+  }
+        return (
+            <div className='pt-8 min-h-screen'>
+                <h3 className='text-[#D1A054] text-center font-medium text-sm mb-4'>---What's new?---</h3>
+                <h2 className='uppercase text-3xl py-4 border-y-4 border-[#E8E8E8] w-max mx-auto mb-14'>Add an item</h2>
+                <div className='mx-32 p-10 bg-[#F6F6F6]'>
+                    <form onSubmit={handleSubmit(onSubmit)}>
+                        <div className='mb-4'>
+                            <p className='mb-3'>Recipe name*</p>
+                            <input className='w-full py-4 px-6 rounded-lg' {...register('name',{required:true})} type="text"  placeholder='Recipe name' id="" />
+                            {errors.name && <span className='text-red-600'>This field is required</span>}
+                        </div>
+                        <div className='mb-4 flex gap-5'>
+                            <div className='w-1/2'>
+                                <p className='mb-3'>Category*</p>
+                                <select {...register("category",{required:true})} defaultValue="Category" className="select select-ghost bg-white rounded-lg h-[56px]">
+                                    <option disabled>Category</option>
+                                    <option value={'salad'}>Salad</option>
+                                    <option value={'pizza'}>Pizza</option>
+                                    <option value={'soup'}>Soup</option>
+                                    <option value={'dessert'}>Dessert</option>
+                                    <option value={'drinks'}>Drinks</option>
+                                </select>
+                                {errors.category && <span className='text-red-600'>This field is required</span>}
+                            </div>
+                            <div className='w-1/2'>
+                                <p className='mb-3 '>Price*</p>
+                                <input {...register('price',{required:true})} className='w-full py-4 px-6 rounded-lg' type="text" placeholder='Price' id="" />
+                                {errors.price && <span className='text-red-600'>This field is required</span>}
+                            </div>
+                        </div>
+                        <div className='mb-4'>
+                            <p className='mb-3'>Recipe Details*</p>
+                            <textarea {...register('recipe',{required:true})} className='w-full h-[200px] py-4 px-6 rounded-lg' type="text" placeholder='Recipe Details' id="" />
+                            {errors.recipe && <span className='text-red-600'>This field is required</span>}
+                        </div>
+                        <input {...register("image",{required:true})} type="file" className="block file-input file-input-ghost mb-4" />
+                        {errors.image && <span className='text-red-600'>This field is required</span>}
+                        <button className='flex items-center gap-1 bg-gradient-to-r from-[#b8a01f] to-[#b58130] py-2 px-4'>Add Item <FaUtensils/></button>
+                    </form>
+                </div>
+            </div>
+        );
+};
+
+export default AddItems;
