@@ -38,43 +38,52 @@ const Cart = () => {
     }
     return (
         <div className='pt-8 bg-[#F6F6F6] min-h-screen'>
-            <h3 className='text-[#D1A054] text-center font-medium text-sm mb-4'>---My Cart---</h3>
-            <h2 className='uppercase text-3xl py-4 border-y-4 border-[#E8E8E8] w-max mx-auto mb-14'>Wanna add more?</h2>
-            <div className='mx-32 p-10 bg-white'>
-                <div className='flex items-center justify-between mb-8'>
-                    <h2 className='text-2xl font-semibold'>Total Orders: {cart.length}</h2>
-                    <h2 className='text-2xl font-semibold'>Total price: ${totalPrice}</h2>
-                    {cart.length>0 ? <Link to={'/dashboard/payment'}><button className='bg-[#D1A054] text-white py-1 px-3 rounded-lg font-semibold text-lg'>Pay</button></Link>:
-                    <button disabled className='bg-[#D1A054] opacity-60 cursor-not-allowed text-white py-1 px-3 rounded-lg font-semibold text-lg'>Pay</button>
-                    }
+            <h3 className='text-[#D1A054] text-center font-medium text-sm md:text-base mb-4'>---My Cart---</h3>
+            <h2 className='uppercase text-2xl md:text-3xl py-4 border-y-4 border-[#E8E8E8] w-max mx-auto mb-8 md:mb-14'>Wanna add more?</h2>
+            <div className='mx-4 md:mx-16 lg:mx-[70px] xl:mx-32 p-4 md:p-10 bg-white'>
+                <div className='grid grid-cols-2 md:grid-cols-3 items-center justify-between mb-4 md:mb-8 gap-4 md:gap-8'>
+                    <h2 className='md:text-xl font-semibold'>Total Orders: {cart.length}</h2>
+                    <h2 className='justify-self-end md:justify-self-autotext-lg md:text-xl font-semibold'>Total price: ${totalPrice}</h2>
+                    {cart.length > 0 ? (
+                        <Link className='justify-self-end col-span-2 md:col-span-1' to={'/dashboard/payment'}>
+                            <button className='bg-[#D1A054] text-sm md:text-base text-white py-2 px-4 rounded-lg font-semibold '>Pay</button>
+                        </Link>
+                    ) : (
+                        <button disabled className='bg-[#D1A054] justify-self-end col-span-2 md:col-span-1 opacity-60 cursor-not-allowed text-white py-2 px-4 rounded-lg font-semibold text-lg'>Pay</button>
+                    )}
                 </div>
-                <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
-                <table className="table">
-                    {/* head */}
-                    <thead className='uppercase bg-[#D1A054] text-white'>
-                    <tr>
-                        <th></th>
-                        <th>Item Image</th>
-                        <th>Item Name</th>
-                        <th>Price</th>
-                        <th>Action</th>
-                    </tr>
+                
+                {/* The table container is removed because the table now fits the screen */}
+                <div className='overflow-x-auto'>
+                <table className="table w-full">
+                    <thead className='uppercase bg-[#D1A054] text-white text-center'>
+                        <tr>
+                            <th className="p-1 md:p-4 text-xs md:text-sm lg:text-base"></th>
+                            <th className="p-1 md:p-4 text-xs md:text-sm lg:text-base">Item Image</th>
+                            <th className="p-1 md:p-4 text-xs md:text-sm lg:text-base">Item Name</th>
+                            <th className="p-1 md:p-4 text-xs md:text-sm lg:text-base">Price</th>
+                            <th className="p-1 md:p-4 text-xs md:text-sm lg:text-base">Action</th>
+                        </tr>
                     </thead>
-                    <tbody>
-                    {
-                        cart.map((item,idx)=>(
-                            <tr className='' key={item._id}>
-                                <th>{idx+1}</th>
-                                <td><img className='w-16 rounded-md h-14' src={item.image} alt="" /></td>
-                                <td>{item.name}</td>
-                                <td>${item.price}</td>
-                                <td className='cursor-pointer flex flex-col items-center justify-center mt-2 text-white'><button onClick={()=>handleDeleteCart(item._id)} className='bg-red-600 px-[6px] py-[6px] rounded-md'><FaTrash/></button></td>
+                    <tbody className='text-center'>
+                        {cart.map((item, idx) => (
+                            <tr className='text-xs md:text-base' key={item._id}>
+                                <td className="">{idx + 1}</td>
+                                <td className="">
+                                  <img className='w-10 h-8 md:w-16 md:h-14 rounded-md md:ml-4 lg:ml-10' src={item.image} alt={item.name} />
+                                </td>
+                                <td className="">{item.name}</td>
+                                <td className="">${item.price}</td>
+                                <td className="p-1 md:p-4 text-white">
+                                  <button onClick={() => handleDeleteCart(item._id)} className='bg-red-600 px-[6px] py-[6px] rounded-md'>
+                                      <FaTrash/>
+                                  </button>
+                                </td>
                             </tr>
-                        ))
-                    }
+                        ))}
                     </tbody>
                 </table>
-    </div>
+                </div>
             </div>
         </div>
     );

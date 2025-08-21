@@ -1,0 +1,47 @@
+/* Styles for larger devices (desktop and tablets) are the default */
+.react-tabs__tab-list {
+  border-bottom: none;
+  margin-bottom: 40px;
+  text-align: center;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap; /* Prevent wrapping on larger screens */
+}
+
+.react-tabs__tab {
+  display: inline-block;
+  border: none;
+  background-color: transparent;
+  bottom: -2px;
+  padding: 6px 0px;
+  margin: 0 20px;
+  cursor: pointer;
+  color: #444;
+  text-transform: uppercase;
+  font-weight: 700;
+  outline: none;
+  font-size: 14px;
+}
+
+/* Style the active tab (no change needed here) */
+.react-tabs__tab--selected {
+  border-bottom: 3px solid #D1A054;
+  color: #D1A054;
+  font-weight: 700;
+}
+
+/* --- Media query for smaller devices (mobile) --- */
+@media (max-width: 767px) {
+  .react-tabs__tab-list {
+    border-bottom: none;
+    margin-bottom: 30px; /* Smaller bottom margin for mobile */
+    flex-wrap: wrap; /* Allow tabs to wrap on mobile */
+    gap: 10px;
+  }
+  .react-tabs__tab {
+    padding: 6px 0px; /* Smaller horizontal padding for mobile */
+    margin: 0 2px;
+    font-size: 12px;
+  }
+}

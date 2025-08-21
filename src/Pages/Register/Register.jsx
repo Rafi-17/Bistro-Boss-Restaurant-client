@@ -55,12 +55,12 @@ const Register = () => {
             <Link to={'/'}><span className='text-5xl text-[#D1A054] group relative cursor-pointer'><IoIosReturnLeft />
                 <span className='text-[#D1A054] text-sm absolute hidden group-hover:flex pointer-events-none cursor-none'>Return to home</span>
             </span></Link>
-            <div className='flex gap-20 mx-36 my-20 shadow-[10px_10px_10px_10px_rgba(0,0,0,0.25)] pt-12 pb-16 px-32'>
-                <div className='w-1/2'>
-                    <div className='mb-10'>
-                        <h2 className='text-center text-3xl font-bold'>Sign Up</h2>
+            <div className='flex flex-col-reverse lg:flex-row gap-8 md:gap-16 lg:gap-20 mx-1 md:mx-16 lg:mx-36 my-6 md:my-20 shadow-[10px_10px_10px_10px_rgba(0,0,0,0.25)] pt-8 md:pt-12 pb-12 md:pb-16 px-8 lg:px-32'>
+                <div className='lg:w-1/2'>
+                    <div className='mb-6 md:mb-10'>
+                        <h2 className='text-center text-2xl md:text-3xl font-bold'>Sign Up</h2>
                     </div>
-                    <form onSubmit={handleSubmit(onSubmit)}>
+                    <form className='md:w-2/3 md:mx-auto lg:w-full lg:mx-0' onSubmit={handleSubmit(onSubmit)}>
                         <div className='mb-3 font-medium text-sm'>
                             <p className='mb-2'>Name</p>
                             <input {...register("name",{required:true})} className='w-full px-5 py-3 rounded-lg border placeholder:text-xs' type="text" name="name" placeholder='Type here' id="" />
@@ -77,13 +77,13 @@ const Register = () => {
                             {errors.password?.type==='required' && <span className='text-red-600'>This field is required</span>}
                             {errors.password?.type==='minLength' && <span className='text-red-600'>Password must be 6 characters</span>}
                         </div>
-                        <input className='text-sm w-full py-3 bg-[#D1A054] rounded-lg' type="submit" value="Sign Up" />
+                        <input className='text-sm w-full py-3 bg-[#D1A054] rounded-lg text-white' type="submit" value="Sign Up" />
                     </form>
                     <p className='text-[#D1A054] text-xs text-center mt-4 mb-3'>Already registered? <Link className='font-semibold' to={'/login'}>Go to log in</Link></p>
                     <p className='text-xs text-center'>Or sign up with</p>
                     <SocialLogin></SocialLogin>
                 </div>
-                <div className='w-1/2 mx-auto flex flex-col items-center justify-center'>
+                <div className='w-[80%] md:w-1/2 mx-auto flex flex-col items-center justify-center'>
                     <img className='' src={regImg} alt="" />
                 </div>
             </div>

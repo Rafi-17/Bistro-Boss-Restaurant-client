@@ -52,15 +52,47 @@ const FoodCard = ({item}) => {
     }
   }
     
-    return (
-    <div className="card bg-base-100 w-96 shadow-sm">
-      <figure><img className="h-[240px] w-[350px]" src={image}alt="Shoes"/></figure>
-      <p className="bg-slate-900 text-white absolute right-1  mr-4 mt-4 px-4 py-2 rounded-md">${price}</p>
-      <div className="card-body px-10">
-        <h2 className="card-title mx-auto">{name}</h2>
-        <p className="text-[#737373] text-sm">{recipe}</p>
-        <div className="card-actions justify-end">
-          <button onClick={handleAddToCart} className="hover:bg-black text-[17px] mx-auto font-medium text-[#BB8506] border-[#BB8506] px-6 py-4 bg-[#E8E8E8] border-b-[3px] rounded-b-lg uppercase">Add to Cart</button>
+     return (
+    <div className="
+      card relative
+      w-full md:max-w-[330px] mx-auto
+      shadow-xl rounded-none
+    ">
+      <figure className="relative">
+        <img
+          className="w-full h-40 md:h-48 object-cover"
+          src={image}
+          alt={name}
+        />
+        <p className="
+          bg-black bg-opacity-70 text-white absolute
+          right-2 md:right-4 top-2 md:top-4 px-4 py-1 rounded-md text-sm
+        ">
+          ${price}
+        </p>
+      </figure>
+      <div className="
+        card-body px-4 py-4 md:px-8 md:py-8
+        bg-gray-100 rounded-b-xl
+      ">
+        <h2 className="card-title h-7 mx-auto text-base md:text-xl font-bold mb-1">
+          {name}
+        </h2>
+        <p className="text-[#737373] text-xs md:text-sm text-justify my-1">
+          {recipe}
+        </p>
+        <div className="card-actions justify-center mt-2">
+          <button
+            onClick={handleAddToCart}
+            className="
+              text-sm md:text-base font-semibold text-[#BB8506]
+              border-[#BB8506] px-4 md:px-6 py-2 md:py-4
+              bg-[#E8E8E8] border-b-[3px] rounded-b-lg uppercase
+              hover:bg-black hover:text-white transition-colors duration-300
+            "
+          >
+            Add to Cart
+          </button>
         </div>
       </div>
     </div>

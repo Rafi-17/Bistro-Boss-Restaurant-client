@@ -12,7 +12,7 @@ const OrderTab = ({items}) => {
     return (
         <div className=''>
             
-        <div className='grid md:grid-cols-3 gap-10'>
+        <div className='grid md:grid-cols-2 lg:grid-cols-3 px-12 md:px-[72px] lg:px-32 gap-12 lg:gap-10'>
             {
                 items.map(item=><FoodCard key={item._id} item={item}></FoodCard>)
             }

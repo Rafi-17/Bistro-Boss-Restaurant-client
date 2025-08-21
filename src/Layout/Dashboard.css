@@ -1,0 +1,6 @@
+/* In your src/index.css */
+@media (min-width: 1024px) {
+    .dashboard-overlay {
+        display: none !important;
+    }
+}

@@ -7,6 +7,7 @@ import useMenu from '../../../hooks/useMenu';
 import FoodCard from '../../../components/FoodCard/FoodCard';
 import OrderTab from '../OrderTab/OrderTab';
 import { useParams } from 'react-router-dom';
+import './order.css'
 const Order = () => {
     useEffect(()=>{
         document.title='Bistro | Order'
@@ -23,9 +24,9 @@ const Order = () => {
     const drinks=menu.filter(item=>item.category==='drinks'); 
     // const offered=menu.filter(item=>item.category==='offered');
     return (
-        <div>
+        <div className='mb-16'>
             <Cover img={orderCoverImg} title={"Order Food"}></Cover>
-            <Tabs defaultIndex={tabIndex} onSelect={(index) => setTabIndex(index)}>
+            <Tabs className={'mt-10'} defaultIndex={tabIndex} onSelect={(index) => setTabIndex(index)}>
                 <TabList>
                     <Tab>Salad</Tab>
                     <Tab>Pizza</Tab>

@@ -19,23 +19,23 @@ const Menu = () => {
     const pizza=menu.filter(item=>item.category==='pizza'); 
     const offered=menu.filter(item=>item.category==='offered'); 
     return (
-        <div className='px-0'>
+        <div className='px-0 mb-16'>
             {/* <Helmet>
                 <title>Bistro | Menu</title>
             </Helmet> */}
-            <Cover img={menuImg} title={"Our Menu"}></Cover>
+            <Cover img={menuImg} title={"Our Menu"} subTitle={"Would you like to try a dish?"}></Cover>
             {/* Main Cover */}
             <SectionTitle subHeading={"Don't Miss"} heading={"Today's Offer"}></SectionTitle>
             {/* Offered menu items */}
             <MenuCategory items={offered}></MenuCategory>
             {/* dessert menu items */}
-            <MenuCategory items={dessert} title={"desserts"} coverImg={dessertImg}></MenuCategory>
+            <MenuCategory items={dessert} title={"desserts"} subTitle={"Indulge in our exquisite collection of sweet treats. Every dessert is a celebration of flavor, prepared to provide a perfect end to your meal."} coverImg={dessertImg}></MenuCategory>
             {/* pizza menu items */}
-            <MenuCategory items={pizza} title={"pizza"} coverImg={pizzaImg}></MenuCategory>
+            <MenuCategory items={pizza} title={"pizza"} subTitle={"Craving a classic slice? Our handcrafted pizzas are made with fresh, locally sourced ingredients and baked to perfection in a wood-fired oven."} coverImg={pizzaImg}></MenuCategory>
             {/* salad menu items */}
-            <MenuCategory items={salad} title={"salads"} coverImg={saladImg}></MenuCategory>
+            <MenuCategory items={salad} title={"salads"} subTitle={"A fresh and healthy start to your meal. Our salads are made with the crispest greens and vibrant, seasonal vegetables to delight your senses."} coverImg={saladImg}></MenuCategory>
             {/* soup menu items */}
-            <MenuCategory items={soup} title={"soup"} coverImg={soupImg}></MenuCategory>
+            <MenuCategory items={soup} title={"soup"} subTitle={"Warm your soul with our comforting soups. Each bowl is a perfect blend of rich, savory ingredients, slow-cooked to bring out the deepest flavors."} coverImg={soupImg}></MenuCategory>
             
         </div>
     );
